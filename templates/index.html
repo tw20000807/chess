@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Chess.com Game Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="{{ url_for('static', filename='js/vendor/chess.min.js') }}"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Chess.com Game Analyzer</h1>
+    <div class="controls">
+      <input id="username" type="text" placeholder="chess.com username" autocomplete="off">
+      <button id="sync-btn">Sync games</button>
+    </div>
+  </header>
+
+  <div id="progress-wrap" class="progress-wrap hidden">
+    <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+    <span id="progress-msg"></span>
+  </div>
+
+  <main>
+    <section id="board-section">
+      <h2>Explore a Line</h2>
+      <div class="board-layout">
+        <div class="board-side">
+          <div id="chessboard" class="chessboard"></div>
+          <div class="board-controls">
+            <button id="board-reset-btn">Reset board</button>
+            <button id="board-undo-btn">Undo move</button>
+            <select id="board-color-filter">
+              <option value="all">All games</option>
+              <option value="white">As White</option>
+              <option value="black">As Black</option>
+            </select>
+          </div>
+          <div id="board-move-list" class="board-move-list"></div>
+        </div>
+        <div class="board-stats">
+          <div id="opening-explorer-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="openings-overview">
+      <h2>Your Most-Played Openings</h2>
+      <div id="openings-chart" class="chart"></div>
+      <div id="openings-table"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/board.js') }}"></script>
+</body>
+</html>
